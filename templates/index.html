@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 AI 书籍摘要生成器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域 -->
+        <header class="header">
+            <h1>📚 AI 书籍摘要生成器</h1>
+            <p class="subtitle">上传您的txt书籍，AI帮您快速生成摘要</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📖</div>
+                <h3>拖拽文件到此处或点击选择</h3>
+                <p>支持 .txt 格式的书籍文件</p>
+                <input type="file" id="fileInput" accept=".txt" hidden>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                    选择文件
+                </button>
+            </div>
+        </section>
+
+        <!-- 处理状态 -->
+        <section class="processing-section hidden" id="processingSection">
+            <div class="status-card">
+                <div class="spinner" id="spinner"></div>
+                <h3 id="statusTitle">处理中...</h3>
+                <p id="statusMessage">正在准备处理您的书籍...</p>
+                
+                <!-- 进度条 -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">0%</p>
+                </div>
+            </div>
+
+            <!-- 实时日志 -->
+            <div class="logs-section" id="logsSection">
+                <h4>📋 处理日志</h4>
+                <div class="logs-container" id="logsContainer">
+                    <div class="log-entry log-info">等待开始...</div>
+                </div>
+            </div>
+
+            <!-- 章节摘要预览 -->
+            <div class="chapters-section" id="chaptersSection">
+                <h4>📑 章节摘要预览</h4>
+                <div class="chapters-container" id="chaptersContainer">
+                    <div class="chapter-item">
+                        <p class="chapter-waiting">章节摘要将在生成后显示...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果展示 -->
+        <section class="result-section hidden" id="resultSection">
+            <div class="result-header">
+                <h2>✅ 处理完成！</h2>
+                <p id="resultInfo"></p>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-success" id="downloadBtn">
+                    📥 下载Markdown摘要
+                </button>
+                <button class="btn btn-secondary" onclick="location.reload()">
+                    🔄 处理新书籍
+                </button>
+            </div>
+            
+            <!-- 完整摘要展示 -->
+            <div class="summary-result">
+                <div class="book-summary">
+                    <h3>📖 全书摘要</h3>
+                    <div class="summary-content" id="bookSummaryContent"></div>
+                </div>
+                
+                <div class="all-chapters">
+                    <h3>📑 所有章节摘要</h3>
+                    <div class="chapters-list" id="allChaptersList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ollama 状态 -->
+        <section class="status-section">
+            <div class="ollama-status" id="ollamaStatus">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">检查Ollama服务...</span>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
